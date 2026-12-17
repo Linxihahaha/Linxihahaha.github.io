@@ -16,6 +16,7 @@
 
   function init(root) {
     var copy = SRC[root.getAttribute("data-alert-drag") === "zh" ? "zh" : "en"];
+    var tag = root.querySelector(".eq-tag");
     root.innerHTML =
       '<div class="ad-slider" style="--pos:46%">' +
         '<div class="ad-layer ad-light"><img src="' + copy.light + '" alt=""></div>' +
@@ -24,6 +25,7 @@
         '<button type="button" class="ad-handle" aria-label="' + copy.label + '" title="' + copy.label + '">' +
           '<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M7 1 2 7l5 6M15 1l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         "</button></div>";
+    if (tag) root.appendChild(tag);
 
     var slider = root.querySelector(".ad-slider");
     var handle = root.querySelector(".ad-handle");
