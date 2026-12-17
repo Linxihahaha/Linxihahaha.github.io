@@ -1,14 +1,13 @@
 (function () {
-  var SIZES = "(max-width: 760px) calc((100vw - 32px) * 0.7352), (max-width: 1100px) calc((100vw - 80px) * 0.7352), (max-width: 1440px) calc((100vw - 128px) * 0.7352), 965px";
   var SRC = {
     en: {
-      light: { src: "/assets/radiology-case-study/alert-compare/light-eng.webp", srcset: "/assets/radiology-case-study/alert-compare/light-eng-640.webp 640w, /assets/radiology-case-study/alert-compare/light-eng.webp 1920w", w: 1920, h: 1200 },
-      dark: { src: "/assets/radiology-case-study/alert-compare/dark-eng.webp", srcset: "/assets/radiology-case-study/alert-compare/dark-eng-640.webp 640w, /assets/radiology-case-study/alert-compare/dark-eng.webp 1920w", w: 1920, h: 1200 },
+      light: { src: "/assets/radiology-case-study/alert-compare/light-eng.webp", w: 1920, h: 1200 },
+      dark: { src: "/assets/radiology-case-study/alert-compare/dark-eng.webp", w: 1920, h: 1200 },
       label: "Drag to reveal light or dark alert history"
     },
     zh: {
-      light: { src: "/assets/radiology-case-study/alert-compare/light-chn.webp", srcset: "/assets/radiology-case-study/alert-compare/light-chn-640.webp 640w, /assets/radiology-case-study/alert-compare/light-chn.webp 1924w", w: 1924, h: 1200 },
-      dark: { src: "/assets/radiology-case-study/alert-compare/dark-chn.webp", srcset: "/assets/radiology-case-study/alert-compare/dark-chn-640.webp 640w, /assets/radiology-case-study/alert-compare/dark-chn.webp 1924w", w: 1924, h: 1200 },
+      light: { src: "/assets/radiology-case-study/alert-compare/light-chn.webp", w: 1924, h: 1200 },
+      dark: { src: "/assets/radiology-case-study/alert-compare/dark-chn.webp", w: 1924, h: 1200 },
       label: "拖动查看浅色或深色预警"
     }
   };
@@ -17,7 +16,7 @@
     var copy = SRC[root.getAttribute("data-alert-drag") === "zh" ? "zh" : "en"];
     var tag = root.querySelector(".eq-tag");
     function imgTag(spec) {
-      return '<img alt="" decoding="async" width="' + spec.w + '" height="' + spec.h + '" sizes="' + SIZES + '" srcset="' + spec.srcset + '" src="' + spec.src + '">';
+      return '<img alt="" decoding="async" width="' + spec.w + '" height="' + spec.h + '" src="' + spec.src + '">';
     }
 
     root.innerHTML =
