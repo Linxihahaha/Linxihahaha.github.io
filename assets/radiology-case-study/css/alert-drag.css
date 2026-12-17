@@ -30,7 +30,9 @@
 }
 
 .ad-layer img {
-  object-fit: contain;
+  /* Fill the rounded frame. contain left a pale-blue gap inside the 3px stroke. */
+  object-fit: cover;
+  object-position: center;
   pointer-events: none;
 }
 
