@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case.css">
-  <link rel="stylesheet" href="../assets/css/equipment.css?v=figma-2x">
+  <link rel="stylesheet" href="../assets/css/equipment.css?v=aligned">
 </head>
 <body class="cs equipment-case">
   <header class="site-header" id="top">
@@ -100,7 +100,27 @@ Design the deployment tool Engineering Review proposed solutions Set up the back
 
     <section class="cs-section eq-graphic-section" id="design" aria-labelledby="design-title">
       <h2 class="eq-visually-hidden" id="design-title">04 · Design Screens</h2>
-      <figure class="eq-figure"><img src="../assets/img/equipment-original/design-en.webp" width="2624" height="6486" alt="Key equipment metrics at a glance Equipment status at a glance Collapsible nav Alert History Same colors in both themes Calendar view of alerts Server Monitoring" loading="lazy" decoding="async"></figure>
+      <div class="eq-design-stack">
+        <figure class="eq-figure"><img src="../assets/img/equipment/dashboard-en.webp" width="1312" height="620" alt="Key equipment metrics and equipment status at a glance with collapsible navigation." loading="lazy" decoding="async"></figure>
+        <div class="eq-theme-compare-block">
+          <h3 class="eq-theme-compare__title">Alert History</h3>
+          <div class="eq-theme-compare" data-theme-compare data-initial="50">
+            <div class="eq-theme-compare__labels" aria-hidden="true">
+              <span class="eq-theme-compare__label">Light</span>
+              <span class="eq-theme-compare__label">Dark</span>
+            </div>
+            <div class="eq-theme-compare__media">
+              <img class="eq-theme-compare__img eq-theme-compare__layer--light" src="../assets/img/equipment/alert-en-light.webp?v=aligned" width="1919" height="1199" alt="Hospital Radiology Dashboard alert history in light theme." loading="lazy" decoding="async">
+              <div class="eq-theme-compare__layer--dark" aria-hidden="true">
+                <img class="eq-theme-compare__img" src="../assets/img/equipment/alert-en-dark.webp?v=aligned" width="1919" height="1199" alt="" loading="lazy" decoding="async">
+              </div>
+              <span class="eq-theme-compare__divider" aria-hidden="true"></span>
+              <button type="button" class="eq-theme-compare__handle" aria-label="Compare light and dark themes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" role="slider"></button>
+            </div>
+          </div>
+        </div>
+        <figure class="eq-figure"><img src="../assets/img/equipment/servers-en.webp" width="1312" height="620" alt="Server monitoring view with status metrics and trend charts." loading="lazy" decoding="async"></figure>
+      </div>
     </section>
 
     <section class="cs-section eq-graphic-section" id="review" aria-labelledby="review-title">
@@ -140,5 +160,6 @@ Design the deployment tool Engineering Review proposed solutions Set up the back
 
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/case.js"></script>
+  <script src="../assets/js/equipment.js?v=2"></script>
 </body>
 </html>

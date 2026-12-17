@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/case.css">
-  <link rel="stylesheet" href="../../assets/css/equipment.css?v=figma-2x">
+  <link rel="stylesheet" href="../../assets/css/equipment.css?v=theme-drag-2">
 </head>
 <body class="cs equipment-case">
   <header class="site-header" id="top">
@@ -99,7 +99,27 @@
 
     <section class="cs-section eq-graphic-section" id="design" aria-labelledby="design-title">
       <h2 class="eq-visually-hidden" id="design-title">04 · 设计页面展示</h2>
-      <figure class="eq-figure"><img src="../../assets/img/equipment-original/design-zh.webp" width="2624" height="6486" alt="关键设备数据看板 在第一个组件上显示所有设备的状态概览 维护与配置 大屏配置 折叠式侧导航 历史预警 深色和浅色模式同用一套颜色 按日历查看报警历史记录 维护与配置 大屏配置 服务器监控 维护与配置 大屏配置" loading="lazy" decoding="async"></figure>
+      <div class="eq-design-stack">
+        <figure class="eq-figure"><img src="../../assets/img/equipment/dashboard-zh.webp" width="1312" height="620" alt="关键设备数据看板与设备状态概览，含折叠式侧导航。" loading="lazy" decoding="async"></figure>
+        <div class="eq-theme-compare-block">
+          <h3 class="eq-theme-compare__title">历史预警</h3>
+          <div class="eq-theme-compare" data-theme-compare data-initial="50">
+            <div class="eq-theme-compare__labels" aria-hidden="true">
+              <span class="eq-theme-compare__label">浅色</span>
+              <span class="eq-theme-compare__label">深色</span>
+            </div>
+            <div class="eq-theme-compare__media">
+              <img class="eq-theme-compare__img eq-theme-compare__layer--light" src="../../assets/img/equipment/alert-zh-light.webp" width="472" height="620" alt="浅色模式下的历史预警日历视图。" loading="lazy" decoding="async">
+              <div class="eq-theme-compare__layer--dark" aria-hidden="true">
+                <img class="eq-theme-compare__img" src="../../assets/img/equipment/alert-zh-dark.webp" width="472" height="620" alt="" loading="lazy" decoding="async">
+              </div>
+              <span class="eq-theme-compare__divider" aria-hidden="true"></span>
+              <button type="button" class="eq-theme-compare__handle" aria-label="对比浅色与深色主题" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" role="slider"></button>
+            </div>
+          </div>
+        </div>
+        <figure class="eq-figure"><img src="../../assets/img/equipment/servers-zh.webp" width="1312" height="620" alt="服务器监控界面，含状态指标与趋势图表。" loading="lazy" decoding="async"></figure>
+      </div>
     </section>
 
     <section class="cs-section eq-graphic-section" id="review" aria-labelledby="review-title">
@@ -139,5 +159,6 @@
 
   <script src="../../assets/js/main.js"></script>
   <script src="../../assets/js/case.js"></script>
+  <script src="../../assets/js/equipment.js?v=2"></script>
 </body>
 </html>
