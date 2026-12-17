@@ -2,3 +2,7 @@
 _resume/html/
 .claude/
 _resume/pdf/
+
+# Local previews and editor settings
+.tmp-preview/
+.cursor/settings.json
