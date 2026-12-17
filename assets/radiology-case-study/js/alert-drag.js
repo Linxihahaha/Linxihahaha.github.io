@@ -1,0 +1,66 @@
+(function () {
+  var SRC = {
+    en: {
+      light: "/assets/radiology-case-study/alert-compare/light-eng.png?v=2x",
+      dark: "/assets/radiology-case-study/alert-compare/dark-eng.png?v=2x",
+      ratio: "980 / 620",
+      label: "Drag to reveal light or dark alert history"
+    },
+    zh: {
+      light: "/assets/radiology-case-study/alert-compare/light-chn.png?v=2x",
+      dark: "/assets/radiology-case-study/alert-compare/dark-chn.png?v=2x",
+      ratio: "982 / 620",
+      label: "拖动查看浅色或深色预警"
+    }
+  };
+
+  function init(root) {
+    var copy = SRC[root.getAttribute("data-alert-drag") === "zh" ? "zh" : "en"];
+    root.innerHTML =
+      '<div class="ad-slider" style="--pos:46%">' +
+        '<div class="ad-layer ad-light"><img src="' + copy.light + '" alt=""></div>' +
+        '<div class="ad-layer ad-dark"><img src="' + copy.dark + '" alt=""></div>' +
+        '<div class="ad-stroke" aria-hidden="true"></div>' +
+        '<button type="button" class="ad-handle" aria-label="' + copy.label + '" title="' + copy.label + '">' +
+          '<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M7 1 2 7l5 6M15 1l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        "</button></div>";
+
+    var slider = root.querySelector(".ad-slider");
+    var handle = root.querySelector(".ad-handle");
+    var dragging = false;
+
+    function setPos(clientX) {
+      var rect = slider.getBoundingClientRect();
+      if (!rect.width) return;
+      var ratio = (clientX - rect.left) / rect.width;
+      if (ratio < 0) ratio = 0;
+      if (ratio > 1) ratio = 1;
+      slider.style.setProperty("--pos", (ratio * 100).toFixed(2) + "%");
+    }
+
+    handle.addEventListener("pointerdown", function (event) {
+      dragging = true;
+      handle.setPointerCapture(event.pointerId);
+      setPos(event.clientX);
+      event.preventDefault();
+    });
+    window.addEventListener("pointermove", function (event) {
+      if (!dragging) return;
+      setPos(event.clientX);
+    });
+    function endDrag() { dragging = false; }
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    handle.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      var current = parseFloat(slider.style.getPropertyValue("--pos")) || 48;
+      var next = current + (event.key === "ArrowRight" ? 4 : -4);
+      if (next < 0) next = 0;
+      if (next > 100) next = 100;
+      slider.style.setProperty("--pos", next + "%");
+    });
+  }
+
+  document.querySelectorAll("[data-alert-drag]").forEach(init);
+})();

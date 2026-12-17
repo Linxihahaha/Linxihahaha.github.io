@@ -1,0 +1,77 @@
+.ad-root {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ad-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 840;
+  overflow: hidden;
+  background: #e6f0fc;
+  touch-action: none;
+  user-select: none;
+}
+
+.ad-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.ad-layer img,
+.ad-stroke {
+  position: absolute;
+  left: 13.2%;
+  top: 17.14%;
+  width: 73.52%;
+  height: 70.24%;
+  border-radius: 12px;
+}
+
+.ad-layer img {
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ad-stroke {
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px #f7f7f8;
+}
+
+.ad-slider .ad-dark {
+  clip-path: inset(0 0 0 var(--pos, 46%));
+}
+
+.ad-root button.ad-handle {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  top: 54%;
+  left: var(--pos, 48%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #3f4854;
+  border: 1px solid #e6e8ee;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.2);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.ad-root button.ad-handle svg {
+  width: 22px;
+  height: 14px;
+  display: block;
+}
+
+.ad-root button.ad-handle:focus-visible {
+  outline: 2px solid #2f6bff;
+  outline-offset: 2px;
+}
