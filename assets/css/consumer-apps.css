@@ -19,10 +19,10 @@
   font-display: swap;
 }
 
-/* Project 08 — the desktop title has 106px of space before the section padding. */
-.consumer-apps .cs-hero {
-  padding-bottom: calc(var(--section-pad) + min(7.36vw, 106px));
-}
+.consumer-apps .cs-hero__copy { padding-bottom: 8px; }
+
+/* The skincare artwork is transparent, including in the shared lightbox. */
+.consumer-apps img[src*="/consumer-apps/skincare.webp"] { background-color: #f5eaed; }
 
 .consumer-apps .cs-boards {
   gap: clamp(24px, 2.78vw, 40px);
