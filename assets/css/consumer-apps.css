@@ -1,0 +1,49 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../radiology-case-study/fonts/ibm-plex-sans.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../radiology-case-study/fonts/ibm-plex-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../radiology-case-study/fonts/ibm-plex-mono-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Project 08 — the desktop title has 106px of space before the section padding. */
+.consumer-apps .cs-hero {
+  padding-bottom: calc(var(--section-pad) + min(7.36vw, 106px));
+}
+
+.consumer-apps .cs-boards {
+  gap: clamp(24px, 2.78vw, 40px);
+  border-bottom: 0;
+}
+.consumer-apps .cs-footer { border-top: 0; }
+.consumer-apps .cs-project-nav__link { line-height: 14px; }
+
+.consumer-apps .cs-lightbox[open] {
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+  overscroll-behavior: contain;
+}
+
+.consumer-apps .cs-lightbox form { position: fixed; z-index: 1; }
+.consumer-apps .cs-lightbox__close { background: rgba(17, 21, 28, 0.75); }
+.consumer-apps .cs-lightbox__close:hover { background: var(--white); }
+.consumer-apps .cs-lightbox img { width: min(1760px, max(100%, 1120px)); justify-self: safe center; align-self: safe center; }
+
+@media (max-width: 760px) {
+  .consumer-apps .cs-hero__title { font-size: clamp(32px, 9.5vw, 48px); text-wrap: balance; }
+  .consumer-apps .cs-lightbox { padding: 64px 12px 12px; height: 100dvh; }
+  .consumer-apps .cs-footer { padding-top: var(--section-pad); }
+}
