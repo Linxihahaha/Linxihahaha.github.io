@@ -682,45 +682,83 @@ img {
 
 .thread .flow__label {
   left: 20px;
-  top: 21px;
+  top: 20px;
+  line-height: 16px;
   color: var(--muted-on-dark);
+}
+
+.thread:lang(zh) .flow__label {
+  line-height: 14px;
 }
 
 .thread__in {
   position: absolute;
-  left: -9.5px;
-  top: 84px;
+  left: -10px;
+  top: 83.5px;
+}
+
+/* Both layouts start the branch at y=84. The last two English labels wrap. */
+.thread__items {
+  --first-row: 42px;
+  --last-row: 58px;
+  position: absolute;
+  left: 73px;
+  right: 30px;
+  top: calc(84px - var(--first-row) / 2);
+  display: grid;
+  grid-template-rows: repeat(2, var(--first-row)) repeat(2, var(--last-row));
+  gap: 14px;
+  line-height: 16px;
+}
+
+.thread__items:lang(zh) {
+  --first-row: 39px;
+  --last-row: 39px;
+  top: 64px;
+  gap: 20px;
+  line-height: 13px;
 }
 
 .thread__spine {
   position: absolute;
-  left: 50px;
-  top: 84px;
-}
-
-.thread__tick {
-  position: absolute;
-  left: 49.5px;
-}
-
-.thread__node {
-  position: absolute;
-  left: 67px;
-  width: 6px;
-  height: 6px;
+  left: -23px;
+  top: calc(var(--first-row) / 2 - 0.5px);
+  bottom: calc(var(--last-row) / 2 - 0.5px);
+  width: 1px;
   background: var(--blue-soft);
 }
 
 .thread__item {
-  position: absolute;
-  left: 72.83px;
-  right: 30px;
-  padding: 12px 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
   border: 1px solid var(--blue-soft);
   font-size: 12px;
-  line-height: normal;
   color: var(--white);
   transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Anchor each connector and square to its own card, including during reveal. */
+.thread__item::before,
+.thread__item::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--blue-soft);
+}
+
+.thread__item::before {
+  left: -24px;
+  width: 21px;
+  height: 1px;
+}
+
+.thread__item::after {
+  left: -6.5px;
+  width: 6px;
+  height: 6px;
 }
 
 .thread__item:hover {
