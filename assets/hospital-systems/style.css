@@ -1,7 +1,8 @@
 @charset "UTF-8";
 :root{
  --ink:#11151c;--ink-2:#2b313b;--bg:#fff;--blue:#1f3fd6;--label:#0008;--rule:#b9bcb5;
- --sans:"IBM Plex Sans","Noto Sans SC","PingFang SC",system-ui,sans-serif;
+ --sans:"IBM Plex Sans",system-ui,sans-serif;
+ --sans-zh:"IBM Plex Sans","Noto Sans SC","PingFang SC",system-ui,sans-serif;
  --cn:"Noto Sans SC","PingFang SC",var(--sans);
  --mono:"IBM Plex Mono","Noto Sans SC","PingFang SC",monospace;
  --pad:clamp(52px,6.111vw,88px);
@@ -39,8 +40,12 @@ h2{font-size:clamp(1.65rem,3.334vw,3rem);line-height:1.25;letter-spacing:-.01em;
 .section-head{gap:16px}
 .section-head>span,.num,footer,.controls{font:400 12px/16px var(--mono);color:var(--label)}
 .lead{margin-top:24px;font-size:clamp(1.0625rem,1.528vw,1.375rem);line-height:1.6}
-html:lang(en) :is(h1,h2,.lead,.hero p){font-family:var(--sans)}
+html:lang(zh-CN) :is(h1,h2,.lead,.hero p,.step,.annotation){font-family:var(--cn)}
+html:lang(en) :is(h1,h2,.lead,.hero p){font-family:var(--sans);font-weight:300;color:var(--ink)}
+html:lang(en) .hero p{font-size:clamp(1.0625rem,1.528vw,1.375rem);line-height:1.6}
 html:lang(en) h1{letter-spacing:-.028em}
+html:lang(en) .step{font:400 14px/1.6 var(--sans);color:var(--ink-2)}
+html:lang(en) .language{font-family:var(--sans-zh)}
 .preview{display:block;position:relative;width:100%;overflow:hidden}
 .preview>img{width:100%;display:block}
 .reports,.landscape,.preview{container-type:inline-size}
@@ -52,19 +57,25 @@ html:lang(en) h1{letter-spacing:-.028em}
 .report1,.report3{left:39.939%}
 .report2{left:69.817%;top:9.194%}
 .report3{top:54.393%;aspect-ratio:380/480.816}
-.reports blockquote{position:absolute;left:.991%;top:58.8768%;width:38.1098%;font:italic 400 1.52439cqw/1.35 "Noto Sans Display",sans-serif;color:var(--blue)}
+.reports blockquote{position:absolute;left:.991%;top:58.8768%;width:38.1098%;font:italic 400 18px/140% "IBM Plex Sans",sans-serif;color:#1f3fd6}
+.reports blockquote>span{opacity:.6}
 cite{display:block;font-style:inherit}
 .reports cite{font-size:.91463cqw;position:absolute;top:15.93cqw;color:#1f3fd699}
 #workflow{padding-block:calc(var(--pad) + 20px) calc(2 * var(--pad))}
 .workflow-views{margin-top:20px;aspect-ratio:1312/660;display:grid;align-items:center}
 .workflow-views .preview>img{width:82.317%;margin:auto}
+.preview.monitor{overflow:visible;height:100%}
+.monitor-screen{position:absolute;left:50%;top:0;transform:translateX(-50%);width:83.841463%;padding:.762195%;background:#bfbfbf;border-radius:1.2195cqw;z-index:1}
+.monitor-screen img{display:block;width:100%;height:auto;margin:0}
+.monitor-holder{position:absolute;left:50%;top:84.090909%;width:16.768293%;height:15%;transform:translateX(-50%) scaleY(-1);z-index:0}
+.monitor-holder img{position:absolute;inset:0 .98% 0 1.19%;display:block;width:calc(100% - 2.17%);height:100%}
 #view0{display:flex;align-items:flex-start;gap:2.35%;padding:3.66% 0 0 2.13%;height:100%}
 #view0 .process{width:16.35%;margin:0}
 .editor{width:76.64%;text-align:center;font:400 .915cqw/1.6 var(--sans)}
 .editor img{display:block;width:100%;margin-bottom:1.14cqw}
 [data-swipe]{touch-action:pan-y pinch-zoom}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.step{background:white;border:1px solid #0000000d;padding:23px;display:flex;flex-direction:column;gap:14px;min-height:145px;font:400 12px/1.6 var(--cn)}
+.step{background:white;border:1px solid #0000000d;padding:25px 25px 20px;display:flex;flex-direction:column;gap:14px;min-height:185px;font:400 12px/1.6 var(--cn)}
 .step:hover{border-color:#1f3fd684}
 .step[aria-pressed=true]{border-color:var(--blue)}
 .num{color:var(--blue)}
@@ -131,7 +142,7 @@ footer a{white-space:pre}
  .report0,.reports blockquote{grid-column:1/-1}
  .report3{grid-column:1/-1;aspect-ratio:2/1}
  .report3 img{object-position:center top}
- .reports blockquote{font-size:17px;line-height:1.5;margin-top:10px}
+ .reports blockquote{font-size:18px;line-height:140%;margin-top:10px}
  .reports cite{position:static;font-size:13px;margin-top:12px}
  #workflow{padding-block:var(--pad)}
  .steps{grid-template-columns:1fr;gap:8px;margin-top:16px}
@@ -179,7 +190,7 @@ footer a{white-space:pre}
  .field{height:147%;top:-47%}
 }
 @media(min-width:761px) and (max-width:1000px){
- .reports blockquote{font-size:15px;line-height:1.45;top:auto;bottom:0;left:0;width:100%}
+ .reports blockquote{font-size:18px;line-height:140%;top:auto;bottom:0;left:0;width:100%}
  .reports cite{position:static;font-size:12px;margin-top:10px}
  .reports{aspect-ratio:auto;height:calc(38vw + 138px)}
  .report{top:0}
