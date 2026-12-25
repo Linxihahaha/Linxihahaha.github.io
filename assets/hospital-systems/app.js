@@ -16,7 +16,7 @@ function language(english) {
     el.setAttribute('aria-label', english ? el.dataset.label : el.dataset.original)
   })
   all('.language').forEach(el => {
-    el.textContent = english ? '中' : 'EN'
+    el.textContent = english ? '中文' : 'EN'
     el.setAttribute('aria-label', english ? '切换到中文' : 'Switch to English')
   })
   all('[data-port]').forEach(link => {
