@@ -166,6 +166,10 @@ footer a{white-space:pre}
   html:lang(en) nav a{font-size:clamp(11px,3.3vw,14px);padding:10px 0}
   html:lang(en) .logo{font-size:clamp(11px,3.2vw,13px)}
 }
+@media(max-width:360px){
+  html:lang(en) .logo{white-space:normal}
+  html:lang(en) .logo>span:last-child{min-width:0}
+}
 @media(max-width:370px){
  nav{display:grid;grid-template-columns:1fr 1fr}
  nav a{font-size:12px}
