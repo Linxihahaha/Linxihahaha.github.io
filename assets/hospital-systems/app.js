@@ -28,15 +28,10 @@ function language(english) {
   document.title = one('h1').textContent + ' · LINXI'
 }
 language(!location.pathname.startsWith('/zh/'))
-all('.language').forEach(button => button.onclick = () => {
-  const before = button.getBoundingClientRect().top
-  const english = document.documentElement.lang !== 'en'
-  language(english)
-  const url = new URL(location.href)
-  url.pathname = english ? '/hospital-systems/' : '/zh/hospital-systems/'
-  history.replaceState(null,'',url)
-  window.scrollBy(0,button.getBoundingClientRect().top-before)
-})
+all('[data-lang-switch]').forEach(link => link.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || event.defaultPrevented) return
+  try { localStorage.setItem('lang', /^zh/i.test(link.hreflang) ? 'zh' : 'en') } catch (err) {}
+}))
 
 function choose(group,index) {
   const list = groups[group]

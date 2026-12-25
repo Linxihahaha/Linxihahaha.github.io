@@ -29,7 +29,7 @@ nav a:hover{background:#1f3fd609}
 section{padding-block:var(--pad);border-bottom:1px solid var(--ink)}
 .hero{display:grid;gap:22px}
 .kicker{font-size:13px;line-height:1.45;color:var(--blue);gap:10px}
-.language{font:400 12px/24px var(--sans);background:#fff;box-shadow:inset 0 0 0 1px #1f3fd64d;color:var(--blue);min-width:40px;text-align:center;margin:1px;position:relative}
+.language{display:inline-block;font:400 12px/24px var(--sans);background:#fff;box-shadow:inset 0 0 0 1px #1f3fd64d;color:var(--blue);min-width:40px;text-align:center;margin:1px;position:relative}
 .language:before{content:"";position:absolute;inset:-8px -2px}
 .language:hover{color:white;background:var(--blue)}
 h1,h2,.lead{font-family:var(--cn);font-weight:300}
