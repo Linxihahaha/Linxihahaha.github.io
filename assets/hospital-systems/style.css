@@ -74,8 +74,8 @@ cite{display:block;font-style:inherit}
 .landscape>p,.landscape blockquote,.resources,.field-detail{position:absolute;left:3.43%}
 .landscape>p{top:8.08%;font-weight:300;font-size:1.2195cqw;letter-spacing:.02em}
 .landscape blockquote{line-height:3.049cqw}
-.landscape blockquote:lang(zh-CN){top:31.78%;font-size:2.134cqw;font-weight:500}
-.landscape blockquote:lang(en){top:54.04%;font-size:1.829cqw}
+.landscape blockquote:lang(zh-CN){top:37.16%;font-size:2.134cqw;font-weight:500}
+.landscape blockquote:lang(en){top:37.16%;font-size:2.134cqw;font-weight:500}
 .landscape cite{font-weight:400;font-size:1.677cqw;margin-top:.1524cqw}
 .landscape blockquote:lang(en) cite{font-size:1.524cqw}
 .resources{top:92.64%;color:#fff;gap:2.59cqw;font-size:max(11px,.9146cqw);line-height:16px}
@@ -142,7 +142,7 @@ footer a{white-space:pre}
  .landscape>p,.landscape blockquote,.resources{position:static}
  .landscape>p{font-size:14px}
  .landscape blockquote:lang(zh-CN){font-size:19px;margin-top:36px;line-height:1.6}
- .landscape blockquote:lang(en){font-size:17px;margin-top:24px;line-height:1.5}
+ .landscape blockquote:lang(en){font-size:19px;margin-top:36px;line-height:1.5}
  .landscape blockquote cite,.landscape blockquote:lang(en) cite{font-size:14px}
  .resources{margin:44px -18px 0;padding:15px 18px;display:grid;gap:16px;font-size:13px;background:#11151c66}
  .field-detail{display:none}
@@ -185,3 +185,5 @@ footer a{white-space:pre}
  .report{top:0}
  .report3{top:18vw;aspect-ratio:380/251}
 }
+
+@media(min-width:761px){html:lang(en) .landscape>p{font-size:1.067cqw;font-weight:400;color:#2b313b;letter-spacing:normal}}
