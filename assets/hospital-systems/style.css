@@ -118,7 +118,8 @@ html:lang(en) .annotation{font-family:var(--sans)}
 #next:hover{color:var(--blue)}
 footer{padding:var(--pad) 0 64px}
 footer>div{padding-top:18px;border-top:1px solid var(--rule)}
-footer a{white-space:pre}
+footer a,.copyright{white-space:pre}
+.copyright{cursor:default}
 @media(max-width:1000px){
  .step{padding:16px}
  nav a{padding-inline:8px}
